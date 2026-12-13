@@ -1,0 +1,850 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>یک گوشه از دنیای سنا 🤍</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;600;800&display=swap');
+
+:root{
+--purple:#8b72d9;
+--blue:#8bc9f5;
+--deep:#17152e;
+--paper:#fffafc;
+--pink:#f5c5e3
+}
+
+*{box-sizing:border-box}
+
+body{
+margin:0;
+font-family:Vazirmatn,Tahoma,sans-serif;
+background:linear-gradient(135deg,#17152e,#28234b 45%,#18304c);
+color:#fff;
+min-height:100vh;
+overflow-x:hidden
+}
+
+body:before{
+content:"";
+position:fixed;
+inset:0;
+pointer-events:none;
+background-image:
+radial-gradient(#fff 1px,transparent 1px),
+radial-gradient(#b9dfff 1px,transparent 1px);
+background-size:70px 70px,110px 110px;
+background-position:0 0,30px 45px;
+opacity:.32;
+animation:twinkle 5s ease-in-out infinite alternate;
+z-index:0
+}
+
+@keyframes twinkle{to{opacity:.12}}
+@keyframes float{50%{transform:translateY(-9px)}}
+@keyframes glow{50%{box-shadow:0 0 35px #a88cff66}}
+@keyframes fade{
+from{opacity:0;transform:translateY(12px)}
+to{opacity:1;transform:none}
+}
+
+.wrap{
+position:relative;
+z-index:1;
+max-width:850px;
+margin:auto;
+padding:20px
+}
+
+.signature{
+color:#f6d8ff;
+text-align:center;
+margin:22px;
+font-weight:600
+}
+
+.panel{display:none;animation:fade .5s ease}
+.panel.active{display:block}
+
+.hero{text-align:center;padding:35px 18px}
+
+.moon{
+font-size:64px;
+display:inline-block;
+animation:float 4s ease-in-out infinite
+}
+
+.title{
+font-size:clamp(25px,6vw,42px);
+line-height:1.6;
+margin:10px 0;
+background:linear-gradient(90deg,#f3d9ff,#aee4ff);
+-webkit-background-clip:text;
+color:transparent
+}
+
+.sub{color:#d9d4f5;line-height:2}
+
+.card{
+background:#ffffff12;
+border:1px solid #ffffff25;
+backdrop-filter:blur(10px);
+border-radius:24px;
+padding:24px;
+margin:18px 0;
+box-shadow:0 12px 35px #0002
+}
+
+.btn{
+border:0;
+border-radius:30px;
+padding:12px 23px;
+font:inherit;
+font-weight:600;
+color:#211b3c;
+background:linear-gradient(120deg,#e7c9ff,#a8dcff);
+cursor:pointer;
+margin:7px;
+transition:.2s
+}
+
+.btn:hover{
+transform:translateY(-2px);
+filter:brightness(1.06)
+}
+
+.btn.secondary{
+background:#ffffff18;
+color:#fff;
+border:1px solid #ffffff30
+}
+
+.choices{display:grid;gap:10px}
+
+.choices .btn{
+width:100%;
+margin:0;
+text-align:right
+}
+
+.field{
+width:100%;
+padding:13px 15px;
+border-radius:14px;
+border:1px solid #ffffff40;
+background:#ffffff12;
+color:white;
+font:inherit;
+outline:none
+}
+
+.field::placeholder{color:#d3cde7}
+
+.paper{
+background:var(--paper);
+color:#4b3b64;
+border-radius:18px;
+padding:22px;
+line-height:2.1;
+box-shadow:0 8px 25px #0002
+}
+
+.paper h3{color:#8767c9}
+
+.envelope{
+font-size:76px;
+animation:float 3s ease-in-out infinite;
+cursor:pointer
+}
+
+.lettertext{white-space:pre-wrap;min-height:90px}
+
+.tag{
+display:inline-block;
+border-radius:18px;
+padding:5px 12px;
+background:#a98be933;
+color:#e8d9ff;
+margin:4px
+}
+
+.secret{font-size:64px;animation:glow 2.5s infinite}
+
+.small{font-size:13px;color:#c9c4e3}
+
+.rose{font-size:75px;animation:float 3s infinite}
+
+.fried{font-size:65px}
+
+.progress{
+height:4px;
+background:#ffffff20;
+border-radius:4px;
+margin:15px 0
+}
+
+.progress span{
+display:block;
+height:100%;
+width:0;
+background:#c9a8ff;
+border-radius:4px;
+transition:width .3s
+}
+</style>
+</head>
+<body>
+<main class="wrap">
+<section id="p0" class="panel active">
+<div class="hero">
+<div class="moon">🌙</div>
+
+<h1 class="title">
+یه نامه کوچولو<br>
+برای آدمای خاصِ من
+</h1>
+
+<p class="sub">
+یه گوشه‌ی مخفی از دنیای سنا…<br>
+پر از خنده، خاطره، شیطنت و چندتا حرف نگفته.
+</p>
+
+<div class="card">
+<div class="envelope">💌</div>
+<h2>نامه به دستت رسیده!</h2>
+
+<p class="sub">
+برای باز کردنش، آماده‌ای وارد این دنیای کوچولو بشی؟
+</p>
+
+<button class="btn" onclick="go(1)">
+باز کردن نامه ✨
+</button>
+</div>
+
+<div class="signature">با عشق، سنا 🤍</div>
+</div>
+</section>
+
+<section id="p1" class="panel">
+<div class="hero">
+<span class="tag">بخش ۲ · بازجویی از سنا</span>
+
+<h1 class="title">یه بازجویی کاملاً غیررسمی 😌</h1>
+
+<p class="sub">
+اینجا جواب درست و غلط نداریم؛
+فقط ببین کدوم گزینه بیشتر به نظرت میاد!
+</p>
+</div>
+
+<div class="card">
+<div class="progress"><span id="qprogress"></span></div>
+
+<h2 id="qtitle"></h2>
+
+<div class="choices" id="qchoices"></div>
+
+<p id="qresult" class="sub"></p>
+
+<button id="qnext" class="btn" style="display:none" onclick="nextQ()">
+سؤال بعدی ←
+</button>
+</div>
+
+<button class="btn secondary" onclick="go(2)">
+رفتن به پرونده‌ی دوست من
+</button>
+</section>
+
+<section id="p2" class="panel">
+<div class="hero">
+<span class="tag">بخش ۳ · پرونده‌ی رفاقتی</span>
+
+<h1 class="title">اسم متهم رو وارد کن 🕵️‍♀️</h1>
+
+<p class="sub">پرونده‌ی اختصاصی وانیا یا یلدا منتظرته.</p>
+</div>
+
+<div class="card">
+<input id="friendname" class="field" placeholder="اسم دوستت…">
+
+<button class="btn" onclick="showDossier()">
+باز کردن پرونده
+</button>
+
+<div id="dossier"></div>
+
+<button id="dossierNext" class="btn" style="display:none" onclick="go(3)">
+پرونده بسته شد؛ بریم سراغ نامه‌ها 💌
+</button>
+</div>
+</section>
+
+<section id="p3" class="panel">
+<div class="hero">
+<span class="tag">بخش ۴ · نامه‌های ناگفته</span>
+
+<h1 class="title">سه تا نامه، از طرف سنا 🤍</h1>
+
+<p class="sub">
+هر نامه یه حال‌وهوای متفاوت داره.
+روی پاکت بزن تا باز بشه.
+</p>
+</div>
+
+<div class="card" id="letters"></div>
+
+<button class="btn" onclick="go(4)">
+اتاق مخفی رو پیدا کنیم؟ 🌌
+</button>
+</section>
+
+<section id="p4" class="panel">
+<div class="hero">
+<span class="tag">بخش ۵ · اتاق مخفی</span>
+
+<h1 class="title">درِ جادوییِ راز ما</h1>
+
+<div class="secret">🚪✨</div>
+
+<p class="sub">برای ورود، رمز مشترکمون رو یادت بیار…</p>
+</div>
+
+<div class="card">
+<p class="sub">
+راهنما: «اگه رمزمون یه خوراکی بود،
+می‌شد اون شیرینی کوچولویی که کنار چای می‌خوریم.»
+</p>
+
+<input id="password" class="field" placeholder="رمز فارسی رو وارد کن…">
+
+<button class="btn" onclick="unlock()">باز کردن در</button>
+
+<p id="passmsg" class="sub"></p>
+
+<div id="surprise" style="display:none;text-align:center">
+<h2>راز کوچولومون باز شد! 🤫</h2>
+<div class="rose">🌹</div>
+<div class="fried">🍗</div>
+</div>
+</div>
+
+<button class="btn secondary" onclick="go(5)">
+بریم سراغ کارت دیجیتالی 🎴
+</button>
+</section>
+
+<section id="p5" class="panel">
+<div class="hero">
+<span class="tag">بخش ۶ · کارت دیجیتالی</span>
+<h1 class="title">یه کارت مخصوص تو ✨</h1>
+</div>
+
+<div class="card paper" style="text-align:center">
+<div style="font-size:54px">🌙💫🦋</div>
+
+<h2 id="cardname">رفیقِ قشنگم</h2>
+
+<p id="cardtext" class="lettertext">
+بعضی آدم‌ها خودشون یه تیکه از حال خوبن…
+<br>
+و تو یکی از همون آدم‌هایی. ممنون که توی دنیای منی. 🤍
+</p>
+
+<div style="font-size:35px">💜🩵⭐</div>
+<p>با عشق، سنا 🤍</p>
+</div>
+
+<button class="btn" onclick="go(6)">آخرین ایستگاه… 🌠</button>
+</section>
+
+<section id="p6" class="panel">
+<div class="hero">
+<div class="moon">🌌</div>
+
+<span class="tag">بخش ۷ · خداحافظی</span>
+
+<h1 class="title">تا ماجرای بعدی…</h1>
+
+<div class="card">
+<h2 id="byeTitle"></h2>
+
+<p id="byeText" class="sub" style="line-height:2.3"></p>
+
+<p class="signature">با عشق، سنا 🤍</p>
+
+<button class="btn" onclick="go(0)">
+برگشت به اولِ قصه ↺
+</button>
+</div>
+</div>
+</section>
+
+<div class="signature">
+ساخته شده با کلی رفاقت، شیطنت و عشق به دوستام 🤍
+</div>
+</main>
+<script>
+/* =========================
+   NAVIGATION
+========================= */
+
+function go(n){
+  document.querySelectorAll(".panel").forEach(p=>{
+    p.classList.remove("active");
+  });
+
+  document.getElementById("p"+n).classList.add("active");
+
+  window.scrollTo({
+    top:0,
+    behavior:"smooth"
+  });
+}
+
+/* =========================
+   FRIEND DATA
+========================= */
+
+const friends = {
+
+  "وانیا":{
+    nickname:"ملکه‌ی شیطنت",
+
+    title:"رئیس کل شیطنت‌های غیرقابل‌کنترل",
+
+    description:
+    "ظاهرش آروم و معصومه؛ ولی پشت این چهره‌ی بی‌گناه، یه کارخانه‌ی شبانه‌روزیِ شیطنت با تولید نامحدود دردسر فعاله!",
+
+    danger:
+    "خطر ویژه؛ ورودش به جمع نیازمند مجوز رسمی، نظارت دائمی و امضای برگه‌ی سلب مسئولیت است!",
+
+    status:
+    "رفیقِ درجه‌یک؛ حذفش از زندگی سنا غیرممکنه. حتی اگه بخوای، سیستم اجازه نمی‌ده!",
+
+    violations:
+    "ایستگاه‌گیری حرفه‌ای از سنا، سر به سر گذاشتن در ساعات غیراداری و ایجاد اختلال در آرامش روانی ایشان با شیطنت‌های بی‌وقفه!",
+
+    message:
+    "وانیا جان، نمی‌دونم چطور با این حجم از شیطنت هنوز از زندگی‌م حذف نشدی، ولی خب… حقیقت اینه که رفاقت با تو یکی از قشنگ‌ترین دردسرهای منه. فقط لطفاً کمتر ایسگاهم بگیر، چون یه روز بالاخره انتقام می‌گیرم… شاید! 😌👑",
+
+    closing:
+    "پرونده مختومه شد؛ ولی شیطنت‌های متهم همچنان ادامه دارد.",
+
+    letters:[
+      "وانیا جان، بعضی آدم‌ها بدون اینکه خودشون بدونن، یه بخش قشنگ از زندگی آدم می‌شن. تو برای من از همون آدم‌هایی. خوشحالم که رفاقتمون رو دارم و امیدوارم همیشه یه گوشه از زندگی همدیگه باشیم. 🤍",
+
+      "اعتراف می‌کنم که تو در زمینه‌ی ایسگاه گرفتن از من، استعدادت از حد طبیعی خارج شده! 😂 هنوز معلوم نیست چطور هر بار یه نقشه‌ی جدید پیدا می‌کنی. ولی خب، قبول دارم همین شیطنت‌هاست که رفاقتمون رو خنده‌دار و خاطره‌ساز کرده.",
+
+      "یه سری حرف‌ها هست که شاید هیچ‌وقت درست و حسابی گفته نشن… ولی بدون بعضی آدم‌ها بیشتر از چیزی که فکر می‌کنن مهمن. تو هم یکی از همون آدم‌هایی. حالا فعلاً این راز بین خودمون بمونه. 🌙"
+    ],
+
+    goodbyeTitle:"خداحافظ ملکه‌ی شیطنت 👑",
+
+    goodbye:
+    "خب وانیا، مأموریتت توی این دنیای کوچولو تموم شد! ولی حواست باشه پرونده‌ی شیطنت‌هات هنوز بازه. 😂 کمتر سنا رو ایسگاه بگیر… البته نه خیلی کمتر، چون اون‌وقت دیگه خودت نیستی! تا ماجرای بعدی، ملکه‌ی دردسرها. 🤍"
+  },
+
+  "یلدا":{
+    nickname:"رئیس ستاد خنده و حاشیه",
+
+    title:
+    "فرمانده‌ی ارشد عملیات خنده، شلوغ‌کاری و اخبار فوری؛ مسلط به زبان ترکی، متخصص سریال‌های ترکی و مسئول تحلیل تمام حاشیه‌های دنیای دیزی‌ها!",
+
+    description:
+    "یه بمب انرژیِ خوش‌صحبت و خنده‌رو که دوست‌داشتنی بودنش از حد مجاز گذشته؛ اگه چند دقیقه ساکت بمونه، باید بررسی کنیم اینترنتش قطع شده یا نه!",
+
+    danger:
+    "خطر ویژه؛ هم خنده میاره، هم اخبار فوری، هم تحلیل سریال ترکی! حتی اگه وسط یه اتفاق مهم باشی، احتمال داره بحث رو به قسمت آخر دیزی بکشونه!",
+
+    status:
+    "رفیقِ درجه‌یک و شریک جرم رسمی سنا در خنده‌ها، حاشیه‌ها و عملیات سری ترکی؛ حذفش از زندگی سنا غیرممکنه، حتی با حکم دادگاه!",
+
+    violations:
+    "ایستگاه‌گیری حرفه‌ای از سنا، سر به سر گذاشتن ایشون و ایجاد مزاحمت‌های خنده‌دار با هدف غیرقابل‌انکارِ گرفتن خنده از متهمِ مقابل!",
+
+    message:
+    "یلدا جان، تو از اون آدمایی هستی که با انرژی و خنده‌هاشون حال آدمو خوب می‌کنن. خوشحالم که توی زندگی منی؛ فقط کمتر ایسگاهم بگیر، خانمِ سریال ترکی! 🇹🇷😂💗",
+
+    closing:
+    "متهم به دوست‌داشتنی بودن در چندین مورد محکوم شد.",
+
+    letters:[
+      "یلدا جان، خوشحالم که تو رو دارم. رفاقت با آدمی که می‌تونه با حضورش یه روز معمولی رو قشنگ‌تر کنه، واقعاً ارزشمنده. امیدوارم همیشه خنده‌هات از ته دل باشه و کلی خاطره‌ی قشنگ با هم بسازیم. 🤍",
+
+      "تو یه جوری بحث رو از یه موضوع عادی می‌رسونی به سریال ترکی که آدم واقعاً نمی‌فهمه چه اتفاقی افتاد! 😂 از خنده‌ها و حرف‌های عجیبمون گرفته تا تحلیل‌های سریالی، همه‌شون یه عالمه خاطره‌ان.",
+
+      "شاید همه‌ی حرف‌های مهم رو همیشه به زبون نیارم، ولی بعضی رفاقت‌ها واقعاً جای خاصی توی زندگی آدم دارن. تو هم یکی از همون رفاقت‌هایی. این نامه یه یادآوری کوچولو بود که بدونی بودنت مهمه. 🌙"
+    ],
+
+    goodbyeTitle:"تا قسمت بعدی، خانمِ دیزی! 🇹🇷",
+
+    goodbye:
+    "یلدااا، تیتراژ پایانی این ماجرا رسید! 😂 امیدوارم قسمت بعدی رفاقتمون پر از خنده، حاشیه‌های بی‌خطر، تحلیل سریال‌های ترکی و کلی خاطره‌ی جدید باشه. فعلاً خداحافظ، رئیس ستاد خنده و اخبار فوری! 💗"
+  }
+
+};
+
+/* =========================
+   DOSSIER
+========================= */
+
+let currentFriend = null;
+
+function showDossier(){
+
+  const input =
+  document.getElementById("friendname").value.trim();
+
+  const name = input.toLowerCase();
+
+  let friend = null;
+
+  if(name==="وانیا" || name==="vania"){
+    friend=friends["وانیا"];
+    currentFriend="وانیا";
+  }
+
+  else if(name==="یلدا" || name==="yalda"){
+    friend=friends["یلدا"];
+    currentFriend="یلدا";
+  }
+
+  else{
+    document.getElementById("dossier").innerHTML=
+    `<div class="paper">
+    <h3>پرونده پیدا نشد! 🕵️</h3>
+    <p>این اسم هنوز توی آرشیو محرمانه‌ی سنا ثبت نشده.</p>
+    <p>فعلاً فقط پرونده‌ی وانیا و یلدا رو داریم. 😌</p>
+    </div>`;
+
+    document.getElementById("dossierNext").style.display="none";
+
+    return;
+  }
+
+  document.getElementById("dossier").innerHTML=`
+
+  <div class="paper">
+
+  <h2>📁 پرونده‌ی محرمانه</h2>
+
+  <h3>نام متهم: ${currentFriend}</h3>
+
+  <p><b>لقب:</b> ${friend.nickname}</p>
+
+  <p><b>عنوان رسمی:</b> ${friend.title}</p>
+
+  <p><b>شرح شخصیت:</b> ${friend.description}</p>
+
+  <p><b>درجه‌ی خطر:</b> ${friend.danger}</p>
+
+  <p><b>وضعیت رفاقت:</b> ${friend.status}</p>
+
+  <p><b>تخلفات ثبت‌شده:</b> ${friend.violations}</p>
+
+  <hr>
+
+  <h3>💌 پیام محرمانه از سنا</h3>
+
+  <p>${friend.message}</p>
+
+  <h3>🔒 نتیجه‌ی بررسی</h3>
+
+  <p>${friend.closing}</p>
+
+  </div>
+  `;
+
+  document.getElementById("dossierNext").style.display="inline-block";
+
+  createLetters();
+
+  document.getElementById("cardname").textContent=
+  currentFriend+" جان 🤍";
+
+  document.getElementById("byeTitle").textContent=
+  friend.goodbyeTitle;
+
+  document.getElementById("byeText").textContent=
+  friend.goodbye;
+}
+
+/* =========================
+   LETTERS
+========================= */
+
+function createLetters(){
+
+  if(!currentFriend) return;
+
+  const friend=friends[currentFriend];
+
+  const titles=[
+    "نامه‌ی اول · درباره‌ی رفاقتمون 🤍",
+    "نامه‌ی دوم · خاطرات و شیطنت‌ها 😂",
+    "نامه‌ی سوم · حرف‌های ناگفته 🌙"
+  ];
+
+  let html="";
+
+  for(let i=0;i<3;i++){
+
+    html+=`
+
+    <div style="margin-bottom:20px">
+
+    <h3>${titles[i]}</h3>
+
+    <div class="envelope"
+    onclick="openLetter(${i})"
+    style="font-size:55px;text-align:center">
+    💌
+    </div>
+
+    <div id="letter${i}" style="display:none">
+
+    <div class="paper">
+
+    <h3>برای ${currentFriend} جان 🤍</h3>
+
+    <p class="lettertext">${friend.letters[i]}</p>
+
+    <p style="text-align:left">با عشق، سنا 🤍</p>
+
+    </div>
+
+    </div>
+
+    </div>
+
+    `;
+  }
+
+  document.getElementById("letters").innerHTML=html;
+}
+
+function openLetter(i){
+
+  const letter=document.getElementById("letter"+i);
+
+  if(letter.style.display==="none"){
+    letter.style.display="block";
+  }
+
+  else{
+    letter.style.display="none";
+  }
+}
+
+/* =========================
+   SECRET ROOM
+========================= */
+
+function unlock(){
+
+  const password=
+  document.getElementById("password").value.trim();
+
+  const msg=
+  document.getElementById("passmsg");
+
+  if(password==="باسکوت"){
+
+    msg.textContent="رمز درست بود! درِ راز باز شد… 🤫";
+
+    document.getElementById("surprise").style.display="block";
+
+  }
+
+  else{
+
+    msg.textContent=
+    "نههه! رمز اشتباهه. یه بار دیگه به راهنما فکر کن. 😌";
+
+    document.getElementById("surprise").style.display="none";
+
+  }
+}
+
+/* =========================
+   QUIZ
+========================= */
+
+const questions=[
+
+{
+q:"اگه سنا یه روز کامل جواب پیام‌ها رو نده، احتمالاً…",
+options:[
+"رفته توی دنیای خیال خودش 😂",
+"مشغول یه ماجرای محرمانه‌ست 🕵️",
+"گوشیش رو یه جایی جا گذاشته 📱",
+"داره از همه فرار می‌کنه 😭"
+],
+responses:[
+"تحلیل قابل قبوله؛ سنا و دنیای خیال! 😂",
+"پرونده‌ی محرمانه تأیید شد!",
+"این احتمال از نظر علمی بررسی می‌شه.",
+"فرار از مسئولیت؟ چه اتهام سنگینی!"
+]
+},
+
+{
+q:"اگه سنا یه شخصیت سریال بود…",
+options:[
+"شخصیت مرموز داستان 🌙",
+"شخصیتی که همه رو می‌خندونه 😂",
+"کسی که وسط داستان غیب می‌شه 🫥",
+"شخصیت اصلی با کلی راز 🤫"
+],
+responses:[
+"وایب مرموز بودن دریافت شد.",
+"این گزینه یه کم مشکوکه. 😌",
+"غیب شدنش کاملاً قابل بررسیه.",
+"شخصیت اصلی؟ چه انتخاب باشکوهی!"
+]
+},
+
+{
+q:"اگه بخوای سنا رو به یه خوراکی تشبیه کنی…",
+options:[
+"شکلات 🍫",
+"بیسکویت 🍪",
+"کیک 🎂",
+"یه خوراکی ناشناخته‌ی عجیب"
+],
+responses:[
+"انتخاب شیرین و قابل احترام!",
+"باسکوت؟ این انتخاب یه راز قدیمی رو زنده کرد! 🤫",
+"سنا و کیک؛ پرونده‌ی خوشمزه‌ای شد.",
+"خوراکی ناشناخته؟ دقیقاً به اندازه‌ی خودش مرموز!"
+]
+},
+
+{
+q:"اگه سنا یه قدرت جادویی داشت…",
+options:[
+"ذهن‌خوانی 🔮",
+"نامرئی شدن 🌌",
+"توقف زمان ⏳",
+"تلپورت به هر جا ✨"
+],
+responses:[
+"این قدرت می‌تونه خطرناک باشه!",
+"سنا نامرئی؟ وای به حال بقیه! 😂",
+"توقف زمان؛ انتخابی کاملاً دراماتیک.",
+"تلپورت؟ دیگه کسی نمی‌تونه پیداش کنه!"
+]
+},
+
+{
+q:"مهم‌ترین ویژگی رفاقت با سنا چیه؟",
+options:[
+"خنده و شیطنت 😂",
+"حرف‌های عجیب و غریب 🌙",
+"خاطرات قشنگ 🤍",
+"ترکیبی از همه‌ی اینا ✨"
+],
+responses:[
+"خنده‌ها ثبت شدند!",
+"حرف‌های عجیب همیشه بخشی از ماجراست.",
+"خاطرات قشنگ ارزشمندترین بخش پرونده‌ان.",
+"پاسخ کامل و مورد تأیید ستاد رفاقت!"
+]
+}
+
+];
+
+let qIndex=0;
+
+function renderQuestion(){
+
+  const q=questions[qIndex];
+
+  document.getElementById("qtitle").textContent=
+  q.q;
+
+  document.getElementById("qprogress").style.width=
+  ((qIndex+1)/questions.length*100)+"%";
+
+  document.getElementById("qresult").textContent="";
+
+  document.getElementById("qnext").style.display="none";
+
+  let html="";
+
+  q.options.forEach((option,i)=>{
+
+    html+=`
+
+    <button class="btn secondary"
+    onclick="answerQ(${i})">
+
+    ${option}
+
+    </button>
+
+    `;
+
+  });
+
+  document.getElementById("qchoices").innerHTML=html;
+}
+
+function answerQ(i){
+
+  const q=questions[qIndex];
+
+  document.getElementById("qresult").textContent=
+  q.responses[i];
+
+  document.getElementById("qchoices").innerHTML="";
+
+  document.getElementById("qnext").style.display=
+  "inline-block";
+
+  if(qIndex===questions.length-1){
+
+    document.getElementById("qnext").textContent=
+    "پایان بازجویی؛ پرونده‌ی دوست من!";
+
+  }
+
+  else{
+
+    document.getElementById("qnext").textContent=
+    "سؤال بعدی ←";
+
+  }
+}
+
+function nextQ(){
+
+  if(qIndex<questions.length-1){
+
+    qIndex++;
+
+    renderQuestion();
+
+  }
+
+  else{
+
+    go(2);
+
+  }
+}
+
+/* =========================
+   INITIALIZE
+========================= */
+
+renderQuestion();
+
+</script>
+
+</body>
+</html>
